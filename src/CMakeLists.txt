@@ -1,6 +1,6 @@
 include_directories(${CMAKE_SOURCE_DIR}/src)
 
-add_subdirectory(scams)
+add_subdirectory(sc-ams)
 
 get_target_property(IMPL_AC_SOURCE impl_ac SOURCES)
 get_target_property(CORE_SOURCE core SOURCES)
