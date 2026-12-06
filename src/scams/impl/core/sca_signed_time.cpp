@@ -91,7 +91,7 @@ double sca_signed_time::to_double() const
 {
 	if(this->value()>MAX_POS)
 	{
-		return -sc_dt::uint64_to_double(sc_dt::uint64(0) - this->value() );
+		return -static_cast<double>(sc_dt::uint64(0) - this->value() );
 	}
 	else
 	{
@@ -104,7 +104,7 @@ double sca_signed_time::to_seconds() const
 {
 	if(this->value()>MAX_POS)
 	{
-		return -(sc_dt::uint64_to_double( sc_dt::uint64(0) - this->value() ) *
+		return -(static_cast<double>( sc_dt::uint64(0) - this->value() ) *
 				sc_core::sc_get_time_resolution().to_seconds());
 	}
 	else
@@ -119,7 +119,7 @@ const std::string sca_signed_time::to_string() const
 	if(this->value()>MAX_POS)
 	{
 		return  "-" +
-				sca_core::sca_time(sc_dt::uint64_to_double(sc_dt::uint64(0) - this->value() ) *
+				sca_core::sca_time(static_cast<double>(sc_dt::uint64(0) - this->value() ) *
 				sc_core::sc_get_time_resolution().to_seconds(),sc_core::SC_SEC).to_string();
 	}
 	else

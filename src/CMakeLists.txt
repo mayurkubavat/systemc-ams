@@ -34,8 +34,17 @@ add_library(systemc-ams STATIC
 	${TRACING_SOURCE})
 	
 
-install_headers(systemc-ams	systemc-ams.h config.h DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES systemc-ams systemc-ams.h config.h DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
 
-install(TARGETS systemc-ams RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-                         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-                         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+if(TARGET SystemC::systemc)
+  target_link_libraries(systemc-ams PUBLIC SystemC::systemc)
+endif()
+
+target_include_directories(systemc-ams PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
+  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>)
+
+install(TARGETS systemc-ams EXPORT SystemCAMSTargets
+        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+        LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+        ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")

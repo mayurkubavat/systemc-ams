@@ -22,9 +22,9 @@
 #  Original Author: Paul Ehrlich COSEDA Technologies GmbH
 ###############################################################################
 
-cmake_minimum_required(VERSION 3.1)
+cmake_minimum_required(VERSION 3.10)
 
-project(systemc_ams CXX C)
+project(SystemCAMS VERSION 2.3.4 LANGUAGES CXX C)
 
 ###############################################################################
 # Build options
@@ -77,11 +77,30 @@ else (DISABLE_PERFORMANCE_STATISTICS)
   message (STATUS "DISABLE_PERFORMANCE_STATISTICS = ${DISABLE_PERFORMANCE_STATISTICS}")
 endif (DISABLE_PERFORMANCE_STATISTICS)
 
-include_directories($ENV{SYSTEMC_HOME}/include)
+find_package(SystemCLanguage CONFIG QUIET)
+if(TARGET SystemC::systemc)
+  get_target_property(_sc_inc SystemC::systemc INTERFACE_INCLUDE_DIRECTORIES)
+  if(_sc_inc)
+    include_directories(${_sc_inc})
+  endif()
+elseif(SYSTEMC_HOME)
+  include_directories(${SYSTEMC_HOME}/include)
+elseif(DEFINED ENV{SYSTEMC_HOME})
+  include_directories($ENV{SYSTEMC_HOME}/include)
+else()
+  message(FATAL_ERROR "SystemC not found via find_package(SystemCLanguage) and SYSTEMC_HOME is not defined")
+endif()
+
+include(GNUInstallDirs)
 
 macro(install_headers)
-	string(REPLACE ${CMAKE_SOURCE_DIR}/src "" REL_DIR ${CMAKE_CURRENT_SOURCE_DIR})
-	install(FILES ${ARGV} DESTINATION include/${REL_DIR})
+  string(REPLACE "${CMAKE_SOURCE_DIR}/src" "" REL_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+  string(REGEX REPLACE "^/" "" REL_DIR "${REL_DIR}")
+  if(REL_DIR)
+    install(FILES ${ARGV} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${REL_DIR}")
+  else()
+    install(FILES ${ARGV} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+  endif()
 endmacro(install_headers)
 
 add_subdirectory(src)
@@ -97,5 +116,29 @@ install(
 		NOTICE
 		README
 		RELEASENOTES
-	DESTINATION .)
+	DESTINATION "${CMAKE_INSTALL_DOCDIR}")
+
+set(SystemCAMS_INSTALL_CMAKEDIR "${CMAKE_INSTALL_LIBDIR}/cmake/SystemCAMS" CACHE PATH
+    "CMake package configuration installation directory for SystemCAMS.")
+
+install(EXPORT SystemCAMSTargets
+        NAMESPACE SystemC::
+        DESTINATION "${SystemCAMS_INSTALL_CMAKEDIR}"
+        COMPONENT dev)
+
+include(CMakePackageConfigHelpers)
+configure_package_config_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/cmake/SystemCAMSConfig.cmake.in"
+  "${CMAKE_CURRENT_BINARY_DIR}/SystemCAMSConfig.cmake"
+  INSTALL_DESTINATION "${SystemCAMS_INSTALL_CMAKEDIR}")
+write_basic_package_version_file(
+  "${CMAKE_CURRENT_BINARY_DIR}/SystemCAMSConfigVersion.cmake"
+  VERSION "${PROJECT_VERSION}"
+  COMPATIBILITY AnyNewerVersion)
+
+install(FILES
+  "${CMAKE_CURRENT_BINARY_DIR}/SystemCAMSConfig.cmake"
+  "${CMAKE_CURRENT_BINARY_DIR}/SystemCAMSConfigVersion.cmake"
+  DESTINATION "${SystemCAMS_INSTALL_CMAKEDIR}"
+  COMPONENT dev)
 	
