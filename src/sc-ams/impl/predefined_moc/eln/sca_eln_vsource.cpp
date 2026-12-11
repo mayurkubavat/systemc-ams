@@ -136,14 +136,16 @@ void sca_vsource::matrix_stamps()
     	}
     	else
     	{
-            sca_util::sca_complex phase_cmpl(0,(M_PI/180) * ac_phase.get());
+            // IEEE 1666.1 clause 4.3.1.13: ac_phase is specified in radians.
+            sca_util::sca_complex phase_cmpl(0.0, ac_phase.get());
 
             phase_cmpl = exp(-phase_cmpl);
 
             B_wr(nadd, p) =  phase_cmpl.real();
             B_wr(nadd, n) = -phase_cmpl.real();
-            A(nadd, p)    =  phase_cmpl.imag()/sca_ac_analysis::sca_ac_w();
-            A(nadd, n)    = -phase_cmpl.imag()/sca_ac_analysis::sca_ac_w();
+            const double a_imag = (phase_cmpl.imag() == 0.0) ? 0.0 : phase_cmpl.imag()/sca_ac_analysis::sca_ac_w();
+            A(nadd, p)    =  a_imag;
+            A(nadd, n)    = -a_imag;
 
             q(nadd).set_value(-ac_amplitude.get());
     	}
@@ -169,7 +171,7 @@ void sca_vsource::trace(long id,sca_util::sca_implementation::sca_trace_file_bas
 
 void sca_vsource::trace_interactive()
 {
-	if(this->trd!=NULL) return;
+	if(this->trd==NULL) return;
 
     double through_value = x(nadd);
 

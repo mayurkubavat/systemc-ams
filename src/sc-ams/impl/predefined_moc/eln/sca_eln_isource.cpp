@@ -131,12 +131,13 @@ void sca_isource::matrix_stamps()
     	}
     	else
     	{
-    		sca_util::sca_complex phase_cmpl(0, (M_PI/180) * ac_phase.get());
+    		// IEEE 1666.1 clause 4.3.1.11: ac_phase is specified in radians.
+    		sca_util::sca_complex phase_cmpl(0.0, ac_phase.get());
 
     		phase_cmpl = exp(-phase_cmpl);
 
     		B_wr(nadd, nadd) =  phase_cmpl.real();
-    		A(nadd, nadd) =  phase_cmpl.imag()/sca_ac_analysis::sca_ac_w();
+    		A(nadd, nadd) =  (phase_cmpl.imag() == 0.0) ? 0.0 : phase_cmpl.imag()/sca_ac_analysis::sca_ac_w();
 
     		q(nadd).set_value(-ac_amplitude.get());
     	}
@@ -181,7 +182,7 @@ void sca_isource::trace_interactive()
 
 sca_util::sca_complex sca_isource::calculate_ac_result(sca_util::sca_complex* res_vec)
 {
-	return std::polar(ac_amplitude.get(),(M_PI/180.0) * ac_phase.get());
+	return std::polar(ac_amplitude.get(), ac_phase.get());
 }
 
 

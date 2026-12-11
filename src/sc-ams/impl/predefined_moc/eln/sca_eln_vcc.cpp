@@ -173,7 +173,7 @@ void sca_vcc::trace(long id,sca_util::sca_implementation::sca_trace_file_base& t
 
 void sca_vcc::trace_interactive()
 {
-	if(this->trd!=NULL) return;
+	if(this->trd==NULL) return;
 
     double through_value=x(nadd1);
 

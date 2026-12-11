@@ -74,7 +74,7 @@ namespace sca_core
 namespace sca_implementation
 {
 
-static const sca_core::sca_time not_valid_sca_time;
+static sca_core::sca_time not_valid_sca_time;
 
 const sca_core::sca_time& NOT_VALID_SCA_TIME()
 {
@@ -83,7 +83,7 @@ const sca_core::sca_time& NOT_VALID_SCA_TIME()
 	//(except the value is zero) -thus we are not able to initialize the constant
 
 	if(not_valid_sca_time==sc_core::SC_ZERO_TIME)
-	(*const_cast<sca_core::sca_time*>(&not_valid_sca_time))=
+	not_valid_sca_time =
 		sc_core::SC_ZERO_TIME-sc_core::sc_get_time_resolution();
 
 	return not_valid_sca_time;

@@ -237,7 +237,7 @@ void sca_rswitch::trace(long id,sca_util::sca_implementation::sca_trace_file_bas
 
 void sca_rswitch::trace_interactive()
 {
-	if(this->trd!=NULL) return;
+	if(this->trd==NULL) return;
 
     double through_value;
 

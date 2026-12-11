@@ -26,6 +26,11 @@ cmake_minimum_required(VERSION 3.10)
 
 project(SystemCAMS VERSION 2.3.4 LANGUAGES CXX C)
 
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 17)
+endif()
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 ###############################################################################
 # Build options
 ###############################################################################
@@ -33,6 +38,7 @@ project(SystemCAMS VERSION 2.3.4 LANGUAGES CXX C)
 option (ENABLE_PARALLEL_TRACING "Enable parallel tracing and thus add a pthread dependency." OFF)
 option (DISABLE_REFERENCE_NODE_CLUSTERING "Disables clustering for refrence nodes - reference nodes ignored for clustering." OFF)
 option (DISABLE_PERFORMANCE_STATISTICS "Disables performance data collection and removes dependency from high precision counter and chrono" OFF)
+option (ENABLE_TESTING "Build SystemC-AMS IEEE 1666.1 conformance tests" ON)
 
 mark_as_advanced(
         ENABLE_PARALLEL_TRACING
@@ -104,6 +110,11 @@ macro(install_headers)
 endmacro(install_headers)
 
 add_subdirectory(src)
+
+if(ENABLE_TESTING)
+  enable_testing()
+  add_subdirectory(tests)
+endif()
 
 install(
 	FILES 
