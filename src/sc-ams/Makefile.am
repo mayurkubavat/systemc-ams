@@ -44,7 +44,7 @@ SUBDIRS = \
 	utility \
 	impl
 
-INCLUDE_DIR = $(prefix)/include/scams
+INCLUDE_DIR = $(prefix)/include/sc-ams
 
 install-data-local:
 	@$(NORMAL_INSTALL)

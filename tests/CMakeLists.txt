@@ -45,6 +45,7 @@ add_ams_conformance_test(ams_lsf_eln_converters test_lsf_eln_converters.cpp)
 add_ams_conformance_test(ams_ac_and_tracing test_ac_and_tracing.cpp)
 add_ams_conformance_test(ams_dynamic_tdf_and_cuts test_dynamic_tdf_and_cuts.cpp)
 add_ams_conformance_test(ams_lsf_eln_ac_noise test_lsf_eln_ac_noise.cpp)
+add_ams_conformance_test(ams_ac_dc_nonzero_phase test_ac_dc_nonzero_phase.cpp)
 add_ams_conformance_test(ams_converter_tracing test_converter_tracing.cpp)
 
 # Optional AMS1666_1-09 SV <-> SystemC-AMS mixed-signal co-simulation via Verilator --sc

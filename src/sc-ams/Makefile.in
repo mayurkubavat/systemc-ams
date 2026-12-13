@@ -455,7 +455,7 @@ SUBDIRS = \
 	utility \
 	impl
 
-INCLUDE_DIR = $(prefix)/include/scams
+INCLUDE_DIR = $(prefix)/include/sc-ams
 all: all-recursive
 
 .SUFFIXES:

@@ -16823,7 +16823,7 @@ fi
 
 
 
-ac_config_files="$ac_config_files Makefile src/Makefile src/scams/Makefile src/scams/systemc-ams.pc src/scams/analysis/Makefile src/scams/analysis/ac/Makefile src/scams/core/Makefile src/scams/impl/Makefile src/scams/impl/analysis/Makefile src/scams/impl/analysis/ac/Makefile src/scams/impl/core/Makefile src/scams/impl/predefined_moc/Makefile src/scams/impl/predefined_moc/conservative/Makefile src/scams/impl/predefined_moc/eln/Makefile src/scams/impl/predefined_moc/lsf/Makefile src/scams/impl/predefined_moc/tdf/Makefile src/scams/impl/solver/Makefile src/scams/impl/solver/linear/Makefile src/scams/impl/solver/tdf/Makefile src/scams/impl/solver/user_solver/Makefile src/scams/impl/solver/util/Makefile src/scams/impl/solver/util/sparse_library/Makefile src/scams/impl/synchronization/Makefile src/scams/impl/util/Makefile src/scams/impl/util/data_types/Makefile src/scams/impl/util/reporting/Makefile src/scams/impl/util/tracing/Makefile src/scams/predefined_moc/Makefile src/scams/predefined_moc/eln/Makefile src/scams/predefined_moc/lsf/Makefile src/scams/predefined_moc/tdf/Makefile src/scams/utility/Makefile src/scams/utility/data_types/Makefile src/scams/utility/reporting/Makefile src/scams/utility/tracing/Makefile docs/Makefile"
+ac_config_files="$ac_config_files Makefile src/Makefile src/sc-ams/Makefile src/sc-ams/systemc-ams.pc src/sc-ams/analysis/Makefile src/sc-ams/analysis/ac/Makefile src/sc-ams/core/Makefile src/sc-ams/impl/Makefile src/sc-ams/impl/analysis/Makefile src/sc-ams/impl/analysis/ac/Makefile src/sc-ams/impl/core/Makefile src/sc-ams/impl/predefined_moc/Makefile src/sc-ams/impl/predefined_moc/conservative/Makefile src/sc-ams/impl/predefined_moc/eln/Makefile src/sc-ams/impl/predefined_moc/lsf/Makefile src/sc-ams/impl/predefined_moc/tdf/Makefile src/sc-ams/impl/solver/Makefile src/sc-ams/impl/solver/linear/Makefile src/sc-ams/impl/solver/tdf/Makefile src/sc-ams/impl/solver/user_solver/Makefile src/sc-ams/impl/solver/util/Makefile src/sc-ams/impl/solver/util/sparse_library/Makefile src/sc-ams/impl/synchronization/Makefile src/sc-ams/impl/util/Makefile src/sc-ams/impl/util/data_types/Makefile src/sc-ams/impl/util/reporting/Makefile src/sc-ams/impl/util/tracing/Makefile src/sc-ams/predefined_moc/Makefile src/sc-ams/predefined_moc/eln/Makefile src/sc-ams/predefined_moc/lsf/Makefile src/sc-ams/predefined_moc/tdf/Makefile src/sc-ams/utility/Makefile src/sc-ams/utility/data_types/Makefile src/sc-ams/utility/reporting/Makefile src/sc-ams/utility/tracing/Makefile docs/Makefile"
 
 cat >confcache <<\_ACEOF
 # This file is a shell script that caches the results of configure
@@ -17961,39 +17961,39 @@ do
     "libtool") CONFIG_COMMANDS="$CONFIG_COMMANDS libtool" ;;
     "Makefile") CONFIG_FILES="$CONFIG_FILES Makefile" ;;
     "src/Makefile") CONFIG_FILES="$CONFIG_FILES src/Makefile" ;;
-    "src/scams/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/Makefile" ;;
-    "src/scams/systemc-ams.pc") CONFIG_FILES="$CONFIG_FILES src/scams/systemc-ams.pc" ;;
-    "src/scams/analysis/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/analysis/Makefile" ;;
-    "src/scams/analysis/ac/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/analysis/ac/Makefile" ;;
-    "src/scams/core/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/core/Makefile" ;;
-    "src/scams/impl/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/Makefile" ;;
-    "src/scams/impl/analysis/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/analysis/Makefile" ;;
-    "src/scams/impl/analysis/ac/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/analysis/ac/Makefile" ;;
-    "src/scams/impl/core/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/core/Makefile" ;;
-    "src/scams/impl/predefined_moc/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/predefined_moc/Makefile" ;;
-    "src/scams/impl/predefined_moc/conservative/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/predefined_moc/conservative/Makefile" ;;
-    "src/scams/impl/predefined_moc/eln/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/predefined_moc/eln/Makefile" ;;
-    "src/scams/impl/predefined_moc/lsf/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/predefined_moc/lsf/Makefile" ;;
-    "src/scams/impl/predefined_moc/tdf/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/predefined_moc/tdf/Makefile" ;;
-    "src/scams/impl/solver/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/solver/Makefile" ;;
-    "src/scams/impl/solver/linear/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/solver/linear/Makefile" ;;
-    "src/scams/impl/solver/tdf/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/solver/tdf/Makefile" ;;
-    "src/scams/impl/solver/user_solver/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/solver/user_solver/Makefile" ;;
-    "src/scams/impl/solver/util/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/solver/util/Makefile" ;;
-    "src/scams/impl/solver/util/sparse_library/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/solver/util/sparse_library/Makefile" ;;
-    "src/scams/impl/synchronization/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/synchronization/Makefile" ;;
-    "src/scams/impl/util/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/util/Makefile" ;;
-    "src/scams/impl/util/data_types/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/util/data_types/Makefile" ;;
-    "src/scams/impl/util/reporting/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/util/reporting/Makefile" ;;
-    "src/scams/impl/util/tracing/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/impl/util/tracing/Makefile" ;;
-    "src/scams/predefined_moc/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/predefined_moc/Makefile" ;;
-    "src/scams/predefined_moc/eln/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/predefined_moc/eln/Makefile" ;;
-    "src/scams/predefined_moc/lsf/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/predefined_moc/lsf/Makefile" ;;
-    "src/scams/predefined_moc/tdf/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/predefined_moc/tdf/Makefile" ;;
-    "src/scams/utility/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/utility/Makefile" ;;
-    "src/scams/utility/data_types/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/utility/data_types/Makefile" ;;
-    "src/scams/utility/reporting/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/utility/reporting/Makefile" ;;
-    "src/scams/utility/tracing/Makefile") CONFIG_FILES="$CONFIG_FILES src/scams/utility/tracing/Makefile" ;;
+    "src/sc-ams/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/Makefile" ;;
+    "src/sc-ams/systemc-ams.pc") CONFIG_FILES="$CONFIG_FILES src/sc-ams/systemc-ams.pc" ;;
+    "src/sc-ams/analysis/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/analysis/Makefile" ;;
+    "src/sc-ams/analysis/ac/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/analysis/ac/Makefile" ;;
+    "src/sc-ams/core/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/core/Makefile" ;;
+    "src/sc-ams/impl/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/Makefile" ;;
+    "src/sc-ams/impl/analysis/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/analysis/Makefile" ;;
+    "src/sc-ams/impl/analysis/ac/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/analysis/ac/Makefile" ;;
+    "src/sc-ams/impl/core/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/core/Makefile" ;;
+    "src/sc-ams/impl/predefined_moc/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/predefined_moc/Makefile" ;;
+    "src/sc-ams/impl/predefined_moc/conservative/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/predefined_moc/conservative/Makefile" ;;
+    "src/sc-ams/impl/predefined_moc/eln/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/predefined_moc/eln/Makefile" ;;
+    "src/sc-ams/impl/predefined_moc/lsf/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/predefined_moc/lsf/Makefile" ;;
+    "src/sc-ams/impl/predefined_moc/tdf/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/predefined_moc/tdf/Makefile" ;;
+    "src/sc-ams/impl/solver/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/solver/Makefile" ;;
+    "src/sc-ams/impl/solver/linear/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/solver/linear/Makefile" ;;
+    "src/sc-ams/impl/solver/tdf/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/solver/tdf/Makefile" ;;
+    "src/sc-ams/impl/solver/user_solver/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/solver/user_solver/Makefile" ;;
+    "src/sc-ams/impl/solver/util/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/solver/util/Makefile" ;;
+    "src/sc-ams/impl/solver/util/sparse_library/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/solver/util/sparse_library/Makefile" ;;
+    "src/sc-ams/impl/synchronization/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/synchronization/Makefile" ;;
+    "src/sc-ams/impl/util/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/util/Makefile" ;;
+    "src/sc-ams/impl/util/data_types/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/util/data_types/Makefile" ;;
+    "src/sc-ams/impl/util/reporting/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/util/reporting/Makefile" ;;
+    "src/sc-ams/impl/util/tracing/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/impl/util/tracing/Makefile" ;;
+    "src/sc-ams/predefined_moc/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/predefined_moc/Makefile" ;;
+    "src/sc-ams/predefined_moc/eln/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/predefined_moc/eln/Makefile" ;;
+    "src/sc-ams/predefined_moc/lsf/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/predefined_moc/lsf/Makefile" ;;
+    "src/sc-ams/predefined_moc/tdf/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/predefined_moc/tdf/Makefile" ;;
+    "src/sc-ams/utility/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/utility/Makefile" ;;
+    "src/sc-ams/utility/data_types/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/utility/data_types/Makefile" ;;
+    "src/sc-ams/utility/reporting/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/utility/reporting/Makefile" ;;
+    "src/sc-ams/utility/tracing/Makefile") CONFIG_FILES="$CONFIG_FILES src/sc-ams/utility/tracing/Makefile" ;;
     "docs/Makefile") CONFIG_FILES="$CONFIG_FILES docs/Makefile" ;;
 
   *) as_fn_error $? "invalid argument: \`$ac_config_target'" "$LINENO" 5;;

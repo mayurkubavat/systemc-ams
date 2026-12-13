@@ -183,8 +183,8 @@ void sca_delay::matrix_stamps()
     	double w=sca_ac_analysis::sca_ac_w();
     	delay_sec=delay.get().to_seconds();
     	//e**(-jw*delay) = cos(-w*delay) + j*sin(-w*delay)
-    	A(y,x) =   k.get()/w * sin(-w*delay_sec);   // j*sin(w*delay)
-    	B(y,x) =   k.get()   * cos(-w*delay_sec);   //   cos(w*delay)
+    	A(y,x) = (w == 0.0) ? (-k.get() * delay_sec) : (k.get() / w * sin(-w * delay_sec)); // j*sin(w*delay)
+    	B(y,x) = k.get() * cos(-w * delay_sec); //   cos(w*delay)
     }
 
 }

@@ -289,24 +289,25 @@ void sca_transmission_line::matrix_stamps()
     	delay_sec=delay.get().to_seconds();
 
     	//e**(-jw*delay) = cos(-w*delay) + j*sin(-w*delay)
+    	const double sinc_delay = (w == 0.0) ? -delay_sec : (sin(-w*delay_sec) / w);
 
 		B_wr(nadd1, a2) =   k_diss   * cos(-w*delay_sec); //va1b1= k*va2b2(..)
-		A(nadd1, a2) =   k_diss/w * sin(-w*delay_sec);
+		A(nadd1, a2) =   k_diss * sinc_delay;
 
 		B_wr(nadd1, b2) =  -k_diss *   cos(-w*delay_sec);
-		A(nadd1, b2) =  -k_diss/w * sin(-w*delay_sec);
+		A(nadd1, b2) =  -k_diss * sinc_delay;
 
 		B_wr(nadd1, nadd2) = k_diss   * z0_val * cos(-w*delay_sec); // + z0ia2b2
-		A(nadd1, nadd2) = k_diss/w * z0_val * sin(-w*delay_sec);
+		A(nadd1, nadd2) = k_diss * z0_val * sinc_delay;
 
 		B_wr(nadd2, a1) =  k_diss   * cos(-w*delay_sec); //va2b2= k*va1b1(..)
-		A(nadd2, a1) =  k_diss/w * sin(-w*delay_sec);
+		A(nadd2, a1) =  k_diss * sinc_delay;
 
 		B_wr(nadd2, b1) = -k_diss   * cos(-w*delay_sec);
-		A(nadd2, b1) = -k_diss/w * sin(-w*delay_sec);
+		A(nadd2, b1) = -k_diss * sinc_delay;
 
 		B_wr(nadd2, nadd1) = k_diss   * z0_val * cos(-w*delay_sec); // + z0ia1b1
-		A(nadd2, nadd1) = k_diss/w * z0_val * sin(-w*delay_sec);
+		A(nadd2, nadd1) = k_diss * z0_val * sinc_delay;
 	}
 
 }

@@ -115,7 +115,8 @@ void sca_source::matrix_stamps()
     		phase_cmpl = exp(-phase_cmpl);
 
     		B(y, y) =  phase_cmpl.real();
-    		A(y, y) =  (phase_cmpl.imag() == 0.0) ? 0.0 : phase_cmpl.imag()/sca_ac_analysis::sca_ac_w();
+    		const double w = sca_ac_analysis::sca_ac_w();
+    		A(y, y) =  (w == 0.0 || phase_cmpl.imag() == 0.0) ? 0.0 : phase_cmpl.imag() / w;
 
     		q(y).set_value(-ac_amplitude.get());
     	}

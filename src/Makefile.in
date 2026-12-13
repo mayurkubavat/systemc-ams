@@ -356,7 +356,7 @@ noinst_HEADERS = $(H_FILES)
 CXX_FILES = 
 NO_CXX_FILES = 
 SUBDIRS = \
-	scams
+	sc-ams
 
 INCLUDE_DIR = $(prefix)/include
 all: config.h

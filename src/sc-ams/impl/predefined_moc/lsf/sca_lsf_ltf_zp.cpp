@@ -310,7 +310,7 @@ void sca_ltf_zp::matrix_stamps()
 			double w = sca_ac_analysis::sca_ac_w();
 			delay_sec = delay.get().to_seconds();
 			//e**(-jw*delay) = cos(-w*delay) + j*sin(-w*delay)
-			A(y,nadd_delay) = 1.0 / w * sin(-w * delay_sec); // j*sin(w*delay)
+			A(y,nadd_delay) = (w == 0.0) ? -delay_sec : (sin(-w * delay_sec) / w); // j*sin(w*delay)
 			B(y,nadd_delay) = 1.0 * cos(-w * delay_sec); //   cos(w*delay)
 		}
 	}

@@ -19,7 +19,7 @@ EXTRA_DIST += \
 	config.h
 
 SUBDIRS = \
-	scams
+	sc-ams
 
 INCLUDE_DIR = $(prefix)/include
 

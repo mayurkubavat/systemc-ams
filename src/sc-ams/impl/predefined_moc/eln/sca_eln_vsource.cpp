@@ -143,7 +143,8 @@ void sca_vsource::matrix_stamps()
 
             B_wr(nadd, p) =  phase_cmpl.real();
             B_wr(nadd, n) = -phase_cmpl.real();
-            const double a_imag = (phase_cmpl.imag() == 0.0) ? 0.0 : phase_cmpl.imag()/sca_ac_analysis::sca_ac_w();
+            const double w = sca_ac_analysis::sca_ac_w();
+            const double a_imag = (w == 0.0 || phase_cmpl.imag() == 0.0) ? 0.0 : phase_cmpl.imag() / w;
             A(nadd, p)    =  a_imag;
             A(nadd, n)    = -a_imag;
 
